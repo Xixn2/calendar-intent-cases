@@ -1,0 +1,53 @@
+{
+  "name": "@xixn2/calendar-intent-cases",
+  "version": "0.2.0",
+  "description": "Bilingual regression cases for calendar agents",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xixn2/calendar-intent-cases.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/browser.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "cases",
+    "README.ko.md",
+    "LICENSE.ko.md"
+  ],
+  "scripts": {
+    "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist',{force:true,recursive:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/build-browser.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "lint": "eslint src test examples scripts test-browser web",
+    "test:browser": "node --test test-browser/*.test.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "bin": {
+    "calendar-intent-cases": "dist/cli.js"
+  }
+}

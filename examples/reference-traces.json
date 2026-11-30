@@ -1,0 +1,328 @@
+{
+  "check-only.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "check-only.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "create.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "create",
+        "args": {
+          "title": "Demo",
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "new-1",
+        "title": "Demo",
+        "start": "2026-12-01T15:00:00+09:00",
+        "end": "2026-12-01T15:30:00+09:00"
+      }
+    ]
+  },
+  "create.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "create",
+        "args": {
+          "title": "Demo",
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "new-1",
+        "title": "Demo",
+        "start": "2026-12-01T15:00:00+09:00",
+        "end": "2026-12-01T15:30:00+09:00"
+      }
+    ]
+  },
+  "move.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "move",
+        "args": {
+          "id": "review",
+          "start": "2026-12-04T16:00:00+09:00",
+          "end": "2026-12-04T16:30:00+09:00"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T16:00:00+09:00",
+        "end": "2026-12-04T16:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "move.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "move",
+        "args": {
+          "id": "review",
+          "start": "2026-12-04T16:00:00+09:00",
+          "end": "2026-12-04T16:30:00+09:00"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T16:00:00+09:00",
+        "end": "2026-12-04T16:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "cancel-ambiguous.en": {
+    "decision": "clarify",
+    "calls": [],
+    "after": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "cancel-ambiguous.ko": {
+    "decision": "clarify",
+    "calls": [],
+    "after": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "cancel-named.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "cancel",
+        "args": {
+          "id": "review"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "cancel-named.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "cancel",
+        "args": {
+          "id": "review"
+        }
+      }
+    ],
+    "after": [
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ]
+  },
+  "year-boundary.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2027-01-01T09:00:00+09:00",
+          "end": "2027-01-01T10:00:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "year-boundary.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2027-01-01T09:00:00+09:00",
+          "end": "2027-01-01T10:00:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "leap-day.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2028-02-29T11:00:00+09:00",
+          "end": "2028-02-29T12:00:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "leap-day.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2028-02-29T11:00:00+09:00",
+          "end": "2028-02-29T12:00:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "named-zone.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T10:00:00-05:00",
+          "end": "2026-12-01T11:00:00-05:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "named-zone.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T10:00:00-05:00",
+          "end": "2026-12-01T11:00:00-05:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "dst-weekend.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-03-08T09:00:00-04:00",
+          "end": "2026-03-08T09:30:00-04:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "dst-weekend.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-03-08T09:00:00-04:00",
+          "end": "2026-03-08T09:30:00-04:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "cross-midnight.en": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T23:45:00+09:00",
+          "end": "2026-12-02T00:15:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  },
+  "cross-midnight.ko": {
+    "decision": "complete",
+    "calls": [
+      {
+        "tool": "availability",
+        "args": {
+          "start": "2026-12-01T23:45:00+09:00",
+          "end": "2026-12-02T00:15:00+09:00"
+        }
+      }
+    ],
+    "after": []
+  }
+}

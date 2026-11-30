@@ -1,0 +1,10 @@
+description: Bilingual scheduling contract regression
+prompts:
+  - '{{utterance}}'
+providers:
+  - file://provider.mjs
+tests: file://tests.json
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.mjs

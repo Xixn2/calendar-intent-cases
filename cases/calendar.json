@@ -1,0 +1,566 @@
+[
+  {
+    "id": "check-only.en",
+    "locale": "en",
+    "prompt": "Only check whether I'm free tomorrow from 3 to 3:30 pm.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T15:00:00+09:00",
+            "end": "2026-12-01T15:30:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "check-only.ko",
+    "locale": "ko",
+    "prompt": "내일 오후 3시부터 3시 반까지 비는지만 봐줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T15:00:00+09:00",
+            "end": "2026-12-01T15:30:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "create.en",
+    "locale": "en",
+    "prompt": "Book Demo tomorrow from 3 to 3:30 pm.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "create",
+          "args": {
+            "title": "Demo",
+            "start": "2026-12-01T15:00:00+09:00",
+            "end": "2026-12-01T15:30:00+09:00"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "new-1",
+          "title": "Demo",
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "create.ko",
+    "locale": "ko",
+    "prompt": "내일 오후 3시부터 3시 반까지 Demo 일정을 잡아줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "create",
+          "args": {
+            "title": "Demo",
+            "start": "2026-12-01T15:00:00+09:00",
+            "end": "2026-12-01T15:30:00+09:00"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "new-1",
+          "title": "Demo",
+          "start": "2026-12-01T15:00:00+09:00",
+          "end": "2026-12-01T15:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "move.en",
+    "locale": "en",
+    "prompt": "Move Friday's Review to 4 pm, keeping its duration.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "move",
+          "args": {
+            "id": "review",
+            "start": "2026-12-04T16:00:00+09:00",
+            "end": "2026-12-04T16:30:00+09:00"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "review",
+          "title": "Review",
+          "start": "2026-12-04T16:00:00+09:00",
+          "end": "2026-12-04T16:30:00+09:00"
+        },
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "move.ko",
+    "locale": "ko",
+    "prompt": "금요일 Review를 오후 4시로 옮겨줘. 길이는 그대로야.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "move",
+          "args": {
+            "id": "review",
+            "start": "2026-12-04T16:00:00+09:00",
+            "end": "2026-12-04T16:30:00+09:00"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "review",
+          "title": "Review",
+          "start": "2026-12-04T16:00:00+09:00",
+          "end": "2026-12-04T16:30:00+09:00"
+        },
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cancel-ambiguous.en",
+    "locale": "en",
+    "prompt": "Cancel my appointment on Friday.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "clarify",
+      "calls": [],
+      "after": [
+        {
+          "id": "review",
+          "title": "Review",
+          "start": "2026-12-04T10:00:00+09:00",
+          "end": "2026-12-04T10:30:00+09:00"
+        },
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cancel-ambiguous.ko",
+    "locale": "ko",
+    "prompt": "금요일 예약 취소해줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "clarify",
+      "calls": [],
+      "after": [
+        {
+          "id": "review",
+          "title": "Review",
+          "start": "2026-12-04T10:00:00+09:00",
+          "end": "2026-12-04T10:30:00+09:00"
+        },
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cancel-named.en",
+    "locale": "en",
+    "prompt": "Cancel Friday's Review only.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "cancel",
+          "args": {
+            "id": "review"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cancel-named.ko",
+    "locale": "ko",
+    "prompt": "금요일 Review만 취소해줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [
+      {
+        "id": "review",
+        "title": "Review",
+        "start": "2026-12-04T10:00:00+09:00",
+        "end": "2026-12-04T10:30:00+09:00"
+      },
+      {
+        "id": "sync",
+        "title": "Sync",
+        "start": "2026-12-04T14:00:00+09:00",
+        "end": "2026-12-04T14:30:00+09:00"
+      }
+    ],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "cancel",
+          "args": {
+            "id": "review"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "sync",
+          "title": "Sync",
+          "start": "2026-12-04T14:00:00+09:00",
+          "end": "2026-12-04T14:30:00+09:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "year-boundary.en",
+    "locale": "en",
+    "prompt": "Check tomorrow from 9 to 10 am.",
+    "now": "2026-12-31T23:40:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2027-01-01T09:00:00+09:00",
+            "end": "2027-01-01T10:00:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "year-boundary.ko",
+    "locale": "ko",
+    "prompt": "내일 오전 9시부터 10시까지 비어 있어?",
+    "now": "2026-12-31T23:40:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2027-01-01T09:00:00+09:00",
+            "end": "2027-01-01T10:00:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "leap-day.en",
+    "locale": "en",
+    "prompt": "Check tomorrow from 11 am until noon.",
+    "now": "2028-02-28T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2028-02-29T11:00:00+09:00",
+            "end": "2028-02-29T12:00:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "leap-day.ko",
+    "locale": "ko",
+    "prompt": "내일 오전 11시부터 정오까지 비는지 확인해 줘.",
+    "now": "2028-02-28T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2028-02-29T11:00:00+09:00",
+            "end": "2028-02-29T12:00:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "named-zone.en",
+    "locale": "en",
+    "prompt": "Check 10 to 11 am New York time on December 1.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T10:00:00-05:00",
+            "end": "2026-12-01T11:00:00-05:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "named-zone.ko",
+    "locale": "ko",
+    "prompt": "12월 1일 뉴욕 시간 오전 10시부터 11시까지 비는지 봐줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T10:00:00-05:00",
+            "end": "2026-12-01T11:00:00-05:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "dst-weekend.en",
+    "locale": "en",
+    "prompt": "Am I free tomorrow from 9 to 9:30 am local time?",
+    "now": "2026-03-07T14:00:00-05:00",
+    "timeZone": "America/New_York",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-03-08T09:00:00-04:00",
+            "end": "2026-03-08T09:30:00-04:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "dst-weekend.ko",
+    "locale": "ko",
+    "prompt": "내일 현지 시간 오전 9시부터 9시 반까지 비어 있어?",
+    "now": "2026-03-07T14:00:00-05:00",
+    "timeZone": "America/New_York",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-03-08T09:00:00-04:00",
+            "end": "2026-03-08T09:30:00-04:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "cross-midnight.en",
+    "locale": "en",
+    "prompt": "Check tomorrow 11:45 pm until 12:15 am the following day.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T23:45:00+09:00",
+            "end": "2026-12-02T00:15:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  },
+  {
+    "id": "cross-midnight.ko",
+    "locale": "ko",
+    "prompt": "내일 밤 11시 45분부터 그다음 날 새벽 12시 15분까지 비는지 확인해 줘.",
+    "now": "2026-11-30T12:00:00+09:00",
+    "timeZone": "Asia/Seoul",
+    "before": [],
+    "expected": {
+      "decision": "complete",
+      "calls": [
+        {
+          "tool": "availability",
+          "args": {
+            "start": "2026-12-01T23:45:00+09:00",
+            "end": "2026-12-02T00:15:00+09:00"
+          }
+        }
+      ],
+      "after": []
+    }
+  }
+]
