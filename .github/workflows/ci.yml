@@ -20,6 +20,15 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm pack --dry-run
+      - name: Evaluate the offline Promptfoo example
+        if: matrix.node == '24'
+        env:
+          PROMPTFOO_DISABLE_TELEMETRY: '1'
+        run: |
+          node examples/promptfoo/generate.mjs
+          git diff --exit-code examples/promptfoo/tests.json
+          npx --yes --package promptfoo@0.126.0 promptfoo eval -c examples/promptfoo/promptfooconfig.yaml --no-cache --no-write
