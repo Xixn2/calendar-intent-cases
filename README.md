@@ -1,8 +1,45 @@
 # Calendar Intent Cases
 
+English · [한국어](README.ko.md)
+
 Regression tests for the tools a scheduling agent calls when its user speaks English or Korean. Twenty cases pair the same intent, calendar, clock and expected outcome across the two languages. The evaluator checks ordered calls, arguments, decisions and final calendar events.
 
 For example, “내일 오후 3시부터 3시 반까지 비는지만 봐줘” should query availability from 06:00 to 06:30 UTC when the clock is November 30 in Seoul. Creating a meeting fails the test, even if the spoken reply sounds right.
+
+## Get the source or install a release
+
+To run the examples below, clone the repository and work from its root.
+
+```sh
+git clone https://github.com/Xixn2/calendar-intent-cases.git
+cd calendar-intent-cases
+```
+
+To install the packaged tool in another project, download `xixn2-calendar-intent-cases-0.2.0.tgz` from [Releases](https://github.com/Xixn2/calendar-intent-cases/releases) and run this command in the download directory. The npm package requires Node.js 22 or later.
+
+```sh
+npm install ./xixn2-calendar-intent-cases-0.2.0.tgz
+```
+
+## Read a single trace
+
+Select `check-only.ko` in the HTML page and paste the trace below. It checks 15:00–15:30 in Seoul on December 1 and leaves the test calendar empty. Then change `availability` to `create` and check again. The report identifies `calls[0]` as the unexpected operation. For the CLI, wrap traces in an object keyed by scenario ID, as in the [complete example](examples/reference-traces.json).
+
+```json
+{
+  "decision": "complete",
+  "calls": [
+    {
+      "tool": "availability",
+      "args": {
+        "start": "2026-12-01T15:00:00+09:00",
+        "end": "2026-12-01T15:30:00+09:00"
+      }
+    }
+  ],
+  "after": []
+}
+```
 
 ## Check a trace in a browser
 
@@ -55,4 +92,4 @@ CLI exit codes are 0 for a passing suite, 1 for a failed or missing trace, and 2
 
 To contribute a locale or case, add a natural request to `cases/calendar.json`, preserve the intended operation and independently verify the expected date and time. Update the reference trace, regenerate the Promptfoo inputs with `node examples/promptfoo/generate.mjs`, and run `npm run lint && npm run typecheck && npm test`.
 
-[MIT license](LICENSE)
+[MIT license](LICENSE) · [한국어 라이선스 안내](LICENSE.ko.md)

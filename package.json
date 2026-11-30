@@ -24,7 +24,9 @@
   "files": [
     "dist",
     "examples",
-    "cases"
+    "cases",
+    "README.ko.md",
+    "LICENSE.ko.md"
   ],
   "scripts": {
     "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist',{force:true,recursive:true})\"",
