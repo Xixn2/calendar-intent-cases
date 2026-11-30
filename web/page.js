@@ -1,5 +1,6 @@
 import { checkSuite, evaluate, loadCases, parseMapping } from "./api.js";
 const cases = loadCases();
+const parseDocument = (text) => JSON.parse(text.replace(/^\uFEFF/, ""));
 const field = (id) => document.getElementById(id);
 const picker = field("scenario");
 for (const s of cases) picker.add(new Option(s.id, s.id));
@@ -24,7 +25,7 @@ field("file").addEventListener("change", async (e) => {
   if (!file) return;
   try {
     const content = await file.text();
-    const parsed = JSON.parse(content);
+    const parsed = parseDocument(content);
     if (
       parsed &&
       typeof parsed === "object" &&
@@ -43,8 +44,8 @@ field("file").addEventListener("change", async (e) => {
 field("form").addEventListener("submit", (e) => {
   e.preventDefault();
   try {
-    const trace = JSON.parse(field("trace").value);
-    const mapping = parseMapping(JSON.parse(field("mapping").value));
+    const trace = parseDocument(field("trace").value);
+    const mapping = parseMapping(parseDocument(field("mapping").value));
     const scenario = cases.find((s) => s.id === picker.value);
     const verdicts = scenario
       ? [evaluate(scenario, trace, mapping)]

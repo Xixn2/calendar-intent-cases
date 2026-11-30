@@ -19,7 +19,8 @@ try {
   else if (command === "list" && positionals.length === 1)
     console.log(JSON.stringify(loadCases(), null, 2));
   else if (command === "check" && filename && positionals.length === 2) {
-    const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+    const read = (path: string) =>
+      JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
     const out = checkSuite(
       read(filename),
       values.map ? parseMapping(read(values.map)) : {},

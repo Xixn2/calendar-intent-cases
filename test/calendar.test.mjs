@@ -136,3 +136,23 @@ test("the browser module and Node module return identical suite results", async 
   copy[0].prompt = "changed";
   assert.notEqual(browser.loadCases()[0].prompt, "changed");
 });
+test("CLI accepts UTF-8 JSON saved with a byte-order mark", async () => {
+  const { mkdtemp, writeFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = await mkdtemp(join(tmpdir(), "calendar-trace-"));
+  try {
+    const path = join(dir, "일정.json");
+    await writeFile(path, "\uFEFF" + JSON.stringify(traces));
+    const result = spawnSync(process.execPath, [
+      "dist/cli.js",
+      "check",
+      path,
+      "--json",
+    ]);
+    assert.equal(result.status, 0);
+    assert.equal(JSON.parse(result.stdout.toString()).length, 20);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
