@@ -125,3 +125,14 @@ test("invalid dates cannot roll forward into a passing time window", () => {
   trace.calls[0].args.start = "2026-11-31T15:00:00+09:00";
   assert.equal(evaluate(scenario, trace).passed, false);
 });
+test("a sparse call array cannot pass an expected business operation", () => {
+  const s = one("check-only.en");
+  assert.equal(evaluate(s, { ...s.expected, calls: Array(1) }).passed, false);
+});
+test("the browser module and Node module return identical suite results", async () => {
+  const browser = await import("../dist/browser.mjs");
+  assert.deepEqual(browser.checkSuite(traces), checkSuite(traces));
+  const copy = browser.loadCases();
+  copy[0].prompt = "changed";
+  assert.notEqual(browser.loadCases()[0].prompt, "changed");
+});

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar Intent Cases</title><style>/* INSERT_STYLE */</style>
+<main>
+<h1>Calendar Intent Cases</h1>
+<p>Check a scheduling agent's tool calls and final calendar against a fixed clock. The sample and your trace are processed on this device.</p>
+<form id="form">
+<label for="scenario">Scenario</label><select id="scenario"></select>
+<p id="request"></p>
+<label for="trace">Observed trace (JSON)</label>
+<textarea id="trace" rows="9" spellcheck="false" required></textarea>
+<label for="file">Load a trace file</label><input id="file" type="file" accept=".json,application/json">
+<details><summary>Tool name and argument mapping</summary><label for="mapping">Mapping JSON</label><textarea id="mapping" rows="3" spellcheck="false">{}</textarea></details>
+<button type="submit">Check trace</button>
+</form>
+<section class="result" aria-labelledby="report"><h2 id="report">Result</h2><output id="result" aria-live="polite"></output></section>
+</main><script>/* INSERT_SCRIPT */</script></html>

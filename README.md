@@ -4,6 +4,12 @@ Regression tests for the tools a scheduling agent calls when its user speaks Eng
 
 For example, “내일 오후 3시부터 3시 반까지 비는지만 봐줘” should query availability from 06:00 to 06:30 UTC when the clock is November 30 in Seoul. Creating a meeting fails the test, even if the spoken reply sounds right.
 
+## Check a trace in a browser
+
+Open `dist/calendar.html` from a built checkout or the release bundle. Choose one scenario or **All scenarios**, paste or load JSON and select **Check trace**. The standalone file includes the cases and evaluator and works offline. To use it on a phone, serve the file from your own static host and open its address in the mobile browser.
+
+A browser bundler can import `evaluate`, `checkSuite` and `loadCases` from `@xixn2/calendar-intent-cases/browser`. The Node entry point and browser build share the evaluator. To rebuild and exercise the page locally, run `npm run build`, `npx playwright install chromium firefox webkit` and `npm run test:browser`.
+
 ## Try the fixtures
 
 From a source checkout with Node.js 22 or later:
